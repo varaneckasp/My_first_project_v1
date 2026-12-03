@@ -1,5 +1,6 @@
 #include "studentas.h"
 #include <algorithm>
+#include <iomanip>
 
 Studentas::Studentas()
     : vardas_(""),
@@ -40,6 +41,15 @@ std::istream& operator>>(std::istream& ivestis, Studentas& A) {
         }
     }
     return ivestis;
+}
+std::ostream& operator<<(std::ostream& isvestis, const Studentas& A) {
+    isvestis << std::left 
+             << std::setw(15) << A.getVardas()
+             << std::setw(15) << A.getPavarde()
+             << std::fixed << std::setprecision(2)
+             << std::setw(20) << A.getGalutinis()
+             << A.getGalutinisMediana();
+    return isvestis;
 }
 Studentas::~Studentas() {
     pazymiai_.clear();

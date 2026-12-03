@@ -259,7 +259,6 @@ template <typename T> void vykdytiPrograma(){
 }
 int main() 
 {
-    
     int pasirinkimas;
     std::cout << "Pasirinkite konteinerio tipa: (1 - vector, 2 - list)" << std::endl;
     std::cin >> pasirinkimas;

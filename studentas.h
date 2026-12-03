@@ -3,6 +3,7 @@
 #include <vector>
 #include <istream>
 #include <sstream>
+#include <ostream>
 class Studentas {
 private:
     std::string vardas_;
@@ -30,4 +31,5 @@ public:
     void setEgzaminas(int egzaminas);
     void skaiciuotiGalutini();
     friend std::istream& operator>>(std::istream& ivestis, Studentas& A);
+    friend std::ostream& operator<<(std::ostream& isvestis, const Studentas& A);
 };
