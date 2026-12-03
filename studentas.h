@@ -5,10 +5,8 @@
 #include <sstream>
 #include <ostream>
 #include "zmogus.h"
-class Studentas {
+class Studentas : public Zmogus {
 private:
-    std::string vardas_;
-    std::string pavarde_;
     std::vector<int> pazymiai_;
     int egzaminas_;
     double galutinis_;
@@ -16,7 +14,7 @@ private:
 
 public:
     Studentas();
-    ~Studentas();
+    ~Studentas() override;
     explicit Studentas(std::istream& is);
     Studentas(const Studentas&);
     Studentas& operator=(const Studentas& kitas);

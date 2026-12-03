@@ -3,15 +3,13 @@
 #include <iomanip>
 
 Studentas::Studentas()
-    : vardas_(""),
-      pavarde_(""),
+    : Zmogus(),
       pazymiai_(),
       egzaminas_(0) {
     skaiciuotiGalutini();
 }
 Studentas::Studentas(const Studentas& kitas)
-    : vardas_(kitas.vardas_),
-      pavarde_(kitas.pavarde_),
+    : Zmogus(kitas),
       pazymiai_(kitas.pazymiai_),
       egzaminas_(kitas.egzaminas_),
       galutinis_(kitas.galutinis_),
