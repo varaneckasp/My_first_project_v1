@@ -2,6 +2,76 @@
 
 C++ programa studentų duomenims įvesti, apdoroti, rūšiuoti ir skirstyti pagal galutinį pažymį. Versijų aprašymai pateikiami nuo naujausios iki seniausios.
 
+## v1.5 – Abstrakti klasė ir paveldėjimas
+
+Šioje versijoje sukūriau abstrakčią klasę Zmogus, iš kurios paveldi Studentas klasė.
+
+### Klasių struktūra
+
+| Klasė | Paskirtis |
+|---|---|
+| Zmogus | Saugo vardą, pavardę ir jų get bei set metodus. |
+| Studentas | Saugo pažymius, egzamino rezultatą ir apskaičiuoja galutinius balus. |
+
+Studentas klasėje išlaikyti Rule of Three metodai bei įvesties ir išvesties operatoriai.
+
+### Abstrakčios klasės testavimas
+
+Zmogus klasė padaryta abstrakčia naudojant grynai virtualų destruktorių.
+
+Bandant sukurti Zmogus objektą, gaunama kompiliavimo klaida.
+
+![Abstrakti klase](images/v15_abstrakti_klase.png)
+
+### Paveldėjimo testavimas
+
+Sukūrus Studentas objektą, galima naudoti iš Zmogus klasės paveldėtus get ir set metodus.
+
+![Paveldejimas](images/v15_paveldejimas.png)
+
+### Rule of Three testavimas
+
+Pakeitus objekto A vardą ir pavardę, objektų B ir C duomenys nepasikeitė. Pasibaigus blokui buvo iškviesti visų trijų objektų destruktoriai.
+
+![Rule of Three](images/v15_rule_of_three.png)
+
+### Rankinė ir automatinė įvestis
+
+Patikrinau, ar po paveldėjimo realizavimo vis dar veikia rankinė įvestis, atsitiktinių pažymių generavimas ir išvesties operatorius.
+
+**Rankinė įvestis**
+
+![Rankine ivestis](images/v15_rankinis.png)
+
+**Automatinė įvestis**
+
+![Automatine ivestis](images/v15_automatinis.png)
+
+### 1 000 000 studentų testavimas
+
+Abiem atvejais naudota trečioji skirstymo strategija, vertinimas pagal vidurkį ir rūšiavimas pagal vardą.
+
+| Konteineris | Skaitymas (s) | Skirstymas (s) | Rūšiavimas (s) | Rašymas (s) |
+|---|---:|---:|---:|---:|
+| vector | 2.15757 | 0.117863 | 0.658009 | 0.692098 |
+| list | 2.93409 | 0.0450907 | 0.378848 | 0.717026 |
+
+**Vector**
+
+![Vector 1000000](images/v15_vector_1000000.png)
+
+**List**
+
+![List 1000000](images/v15_list_1000000.png)
+
+Patikrinus rezultatų failus, bendras studentų skaičius buvo 1 000 000.
+
+### Išvados
+
+Realizavus paveldėjimą ir abstrakčią klasę, ankstesnis programos funkcionalumas išliko. Rule of Three metodai, įvesties ir išvesties operatoriai veikia ir po klasių pertvarkymo.
+
+---
+
 ## v1.2 – Rule of Three ir operatorių perdengimas
 
 Šioje versijoje realizavau Rule of Three metodus bei įvesties ir išvesties operatorius Studentas klasei. Ankstesnės programos funkcijos išsaugotos.
