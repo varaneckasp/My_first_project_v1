@@ -10,7 +10,6 @@
 #include <chrono>
 #include "studentas.h"
 #include "funkcijos.h"
-#include <utility>
 using std::string;
 using std::vector;
 template <typename T>
@@ -102,7 +101,7 @@ template <typename T> void vykdytiPrograma(){
             }
             A.setPazymiai(pazymiai);
             A.setEgzaminas(egzaminas);
-            grupe.push_back(std::move(A));
+            grupe.push_back(A);
             //std::cout << "Studento adresas atmintyje: " << &grupe.back() << '\n';
         }
     } else if (failo_pasirinkimas == 2) {
@@ -260,6 +259,7 @@ template <typename T> void vykdytiPrograma(){
 }
 int main() 
 {
+    
     int pasirinkimas;
     std::cout << "Pasirinkite konteinerio tipa: (1 - vector, 2 - list)" << std::endl;
     std::cin >> pasirinkimas;

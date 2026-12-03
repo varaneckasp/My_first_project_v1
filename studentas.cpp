@@ -8,21 +8,36 @@ Studentas::Studentas()
       egzaminas_(0) {
     skaiciuotiGalutini();
 }
-
-Studentas::~Studentas() {
+Studentas::Studentas(const Studentas& kitas)
+    : vardas_(kitas.vardas_),
+      pavarde_(kitas.pavarde_),
+      pazymiai_(kitas.pazymiai_),
+      egzaminas_(kitas.egzaminas_),
+      galutinis_(kitas.galutinis_),
+      galutinis_mediana_(kitas.galutinis_mediana_) {
 }
-
+Studentas& Studentas::operator=(const Studentas& kitas){
+    if (this != &kitas) {
+        vardas_ = kitas.vardas_;
+        pavarde_ = kitas.pavarde_;
+        pazymiai_ = kitas.pazymiai_;
+        egzaminas_ = kitas.egzaminas_;
+        galutinis_ = kitas.galutinis_;
+        galutinis_mediana_ = kitas.galutinis_mediana_;
+    }
+    return *this;
+}
+Studentas::~Studentas() {
+    pazymiai_.clear();
+}
 Studentas::Studentas(std::istream& is) : Studentas() {
     if (!(is >> vardas_ >> pavarde_)) {
         return;
     }
-
     int pazymys;
-
     while (is >> pazymys) {
         pazymiai_.push_back(pazymys);
     }
-
     if (!pazymiai_.empty()) {
         egzaminas_ = pazymiai_.back();
         pazymiai_.pop_back();

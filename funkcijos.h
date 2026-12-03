@@ -5,7 +5,6 @@
 #include <sstream>
 #include <list>
 #include <iomanip>
-#include <utility>
 void atsitiktinis_sarasas(const std::string &failo_pavadinimas, int studentu_skaicius);
 template <typename T>
 bool skaitytiFailaKlase(const std::string& failo_pavadinimas, T& grupe) {
@@ -25,7 +24,7 @@ bool skaitytiFailaKlase(const std::string& failo_pavadinimas, T& grupe) {
             A.getPazymiai().empty()) {
             continue;
         }
-        grupe.push_back(std::move(A));
+        grupe.push_back(A);
     }
     return true;
 }

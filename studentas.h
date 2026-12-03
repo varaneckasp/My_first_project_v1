@@ -15,10 +15,8 @@ public:
     Studentas();
     ~Studentas();
     explicit Studentas(std::istream& is);
-    Studentas(const Studentas&) = default;
-    Studentas& operator=(const Studentas&) = default;
-    Studentas(Studentas&&)  noexcept= default;
-    Studentas& operator=(Studentas&&) noexcept = default;
+    Studentas(const Studentas&);
+    Studentas& operator=(const Studentas& kitas);
     const std::string& getVardas() const;
     const std::string& getPavarde() const;
     const std::vector<int>& getPazymiai() const;
