@@ -66,12 +66,6 @@ Studentas::Studentas(std::istream& is) : Studentas() {
     }
     skaiciuotiGalutini();
 }
-const std::string& Studentas::getVardas() const {
-    return vardas_;
-}
-const std::string& Studentas::getPavarde() const {
-    return pavarde_;
-}
 const std::vector<int>& Studentas::getPazymiai() const {
     return pazymiai_;
 }
@@ -83,12 +77,6 @@ double Studentas::getGalutinis() const {
 }
 double Studentas::getGalutinisMediana() const {
     return galutinis_mediana_;
-}
-void Studentas::setVardas(const std::string& vardas) {
-    vardas_ = vardas;
-}
-void Studentas::setPavarde(const std::string& pavarde) {
-    pavarde_ = pavarde;
 }
 void Studentas::setPazymiai(const std::vector<int>& pazymiai) {
     pazymiai_ = pazymiai;
