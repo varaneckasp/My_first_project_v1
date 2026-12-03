@@ -2,9 +2,11 @@
 #include <algorithm>
 
 Studentas::Studentas()
-    : egzaminas_(0),
-      galutinis_(0.0),
-      galutinis_mediana_(0.0) {
+    : vardas_(""),
+      pavarde_(""),
+      pazymiai_(),
+      egzaminas_(0) {
+    skaiciuotiGalutini();
 }
 
 Studentas::~Studentas() {

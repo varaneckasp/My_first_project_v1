@@ -15,24 +15,18 @@ bool skaitytiFailaKlase(const std::string& failo_pavadinimas, T& grupe) {
         std::cout << "Nepavyko atidaryti failo!\n";
         return false;
     }
-
     std::string eilute;
     std::getline(fd, eilute);
-
     while (std::getline(fd, eilute)) {
         std::stringstream ss(eilute);
-
         Studentas A(ss);
-
         if (A.getVardas().empty() ||
             A.getPavarde().empty() ||
             A.getPazymiai().empty()) {
             continue;
         }
-
         grupe.push_back(std::move(A));
     }
-
     return true;
 }
 template <typename T>
@@ -90,7 +84,6 @@ bool rasytiFailusKlase(const T& vargsiukai,const T& kietiakai,int vertinimo_pasi
         std::cout << "Nepavyko atidaryti rezultatu failu!\n";
         return false;
     }
-
     auto irasytiGrupe = [vertinimo_pasirinkimas](
         std::ofstream& failas,
         const T& grupe
@@ -99,12 +92,10 @@ bool rasytiFailusKlase(const T& vargsiukai,const T& kietiakai,int vertinimo_pasi
                << std::setw(20) << "Vardas"
                << std::setw(20) << "Pavarde"
                << "Galutinis\n";
-
         for (const Studentas& A : grupe) {
             double balas = (vertinimo_pasirinkimas == 1)
                 ? A.getGalutinisMediana()
                 : A.getGalutinis();
-
             failas << std::left
                    << std::setw(20) << A.getVardas()
                    << std::setw(20) << A.getPavarde()
@@ -112,18 +103,15 @@ bool rasytiFailusKlase(const T& vargsiukai,const T& kietiakai,int vertinimo_pasi
                    << balas << '\n';
         }
     };
-
     irasytiGrupe(fv, vargsiukai);
     irasytiGrupe(fk, kietiakai);
-
     fv.flush();
     fk.flush();
-
     return fv.good() && fk.good();
 }
 inline void rezervuotiVieta(std::vector<Studentas>& grupe, size_t kiekis) {
     grupe.reserve(kiekis);
 }
 inline void rezervuotiVieta(std::list<Studentas>& grupe, size_t kiekis) {
-    // std::list does not support reserve
+    // std::list nesuportina reserve
 }
