@@ -44,11 +44,11 @@ std::istream& operator>>(std::istream& ivestis, Studentas& A) {
 }
 std::ostream& operator<<(std::ostream& isvestis, const Studentas& A) {
     isvestis << std::left 
-             << std::setw(15) << A.getVardas()
-             << std::setw(15) << A.getPavarde()
+             << std::setw(20) << A.vardas_
+             << std::setw(20) << A.pavarde_
              << std::fixed << std::setprecision(2)
-             << std::setw(20) << A.getGalutinis()
-             << A.getGalutinisMediana();
+             << std::setw(20) << A.galutinis_
+             << A.galutinis_mediana_;
     return isvestis;
 }
 Studentas::~Studentas() {

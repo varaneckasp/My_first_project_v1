@@ -101,6 +101,8 @@ template <typename T> void vykdytiPrograma(){
             }
             A.setPazymiai(pazymiai);
             A.setEgzaminas(egzaminas);
+            std::cout << "Studento rezultatai:\n";
+            std::cout << A << '\n';
             grupe.push_back(A);
             //std::cout << "Studento adresas atmintyje: " << &grupe.back() << '\n';
         }

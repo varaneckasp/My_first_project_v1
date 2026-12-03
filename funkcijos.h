@@ -9,7 +9,6 @@ void atsitiktinis_sarasas(const std::string &failo_pavadinimas, int studentu_ska
 template <typename T>
 bool skaitytiFailaKlase(const std::string& failo_pavadinimas, T& grupe) {
     std::ifstream fd(failo_pavadinimas);
-
     if (!fd.is_open()) {
         std::cout << "Nepavyko atidaryti failo!\n";
         return false;
@@ -18,11 +17,9 @@ bool skaitytiFailaKlase(const std::string& failo_pavadinimas, T& grupe) {
     std::getline(fd, eilute);
     while (std::getline(fd, eilute)) {
         std::stringstream ss(eilute);
-        Studentas A(ss);
-        if (A.getVardas().empty() ||
-            A.getPavarde().empty() ||
-            A.getPazymiai().empty()) {
-            continue;
+        Studentas A;
+        if (!(ss >> A) || A.getPazymiai().empty()) {
+            continue; 
         }
         grupe.push_back(A);
     }
