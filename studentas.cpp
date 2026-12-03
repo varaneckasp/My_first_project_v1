@@ -27,6 +27,20 @@ Studentas& Studentas::operator=(const Studentas& kitas){
     }
     return *this;
 }
+std::istream& operator>>(std::istream& ivestis, Studentas& A) {
+    std::string eilute;
+    if (std::getline(ivestis >> std::ws, eilute)) {
+        std::istringstream duomenys(eilute);
+        Studentas laikinas(duomenys);
+        if (laikinas.getVardas().empty() ||
+            laikinas.getPavarde().empty()) {
+            ivestis.setstate(std::ios::failbit);
+        } else {
+            A = laikinas;
+        }
+    }
+    return ivestis;
+}
 Studentas::~Studentas() {
     pazymiai_.clear();
 }

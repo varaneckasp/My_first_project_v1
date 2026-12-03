@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <istream>
+#include <sstream>
 class Studentas {
 private:
     std::string vardas_;
@@ -28,4 +29,5 @@ public:
     void setPazymiai(const std::vector<int>& pazymiai);
     void setEgzaminas(int egzaminas);
     void skaiciuotiGalutini();
+    friend std::istream& operator>>(std::istream& ivestis, Studentas& A);
 };
