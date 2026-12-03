@@ -4,6 +4,7 @@
 #include <istream>
 #include <sstream>
 #include <ostream>
+#include "zmogus.h"
 class Studentas {
 private:
     std::string vardas_;
