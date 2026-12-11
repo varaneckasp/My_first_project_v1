@@ -19,10 +19,19 @@ private:
     double galutinis_mediana_; ///< Galutinis balas, apskaiciuotas pagal mediana.
 
 public:
+    /// @brief Numatytasis konstruktorius.
     Studentas();
+    /// @brief Destruktorius, isvalantis studento atributus.
     ~Studentas() override;
+    /// @brief Konstruktorius, nuskaitantis studento duomenis is srauto.
+    /// @param is Ivesties srautas.
     explicit Studentas(std::istream& is);
-    Studentas(const Studentas&);
+    /// @brief Kopijavimo konstruktorius.
+    /// @param kitas Studentas, kurio duomenys kopijuojami.
+    Studentas(const Studentas& kitas); 
+    /// @brief Kopijavimo priskyrimo operatorius.
+    /// @param kitas Studentas, kurio duomenys kopijuojami.
+    /// @return Nuoroda i dabartini objekta.
     Studentas& operator=(const Studentas& kitas);
     /// @return Namu darbu pazymiai.
     const std::vector<int>& getPazymiai() const;
