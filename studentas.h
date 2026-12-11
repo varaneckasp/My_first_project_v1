@@ -49,6 +49,14 @@ public:
     void setEgzaminas(int egzaminas);
     /// @brief Apskaiciuoja galutinius balus pagal vidurki ir mediana.
     void skaiciuotiGalutini();
+    /// @brief Nuskaito studento duomenis is ivesties srauto.
+    /// @param ivestis Ivesties srautas.
+    /// @param A Studentas, i kuri irasomi duomenys.
+    /// @return Ivesties srauto nuoroda.
     friend std::istream& operator>>(std::istream& ivestis, Studentas& A);
+    /// @brief Isveda studento duomenis ir galutinius balus.
+    /// @param isvestis Isvesties srautas.
+    /// @param A Studentas, kurio duomenys isvedami.
+    /// @return Isvesties srauto nuoroda.
     friend std::ostream& operator<<(std::ostream& isvestis, const Studentas& A);
 };
