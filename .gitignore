@@ -68,11 +68,9 @@ vcpkg_installed/
 Testing/
 .cache/
 
+# Generated student files
 studentai*.txt
 vargsiukai.txt
 kietiakai.txt
+# IDE files
 .vscode/
-*.exe
-
-build/
-build-mingw/
