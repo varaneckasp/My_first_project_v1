@@ -5,12 +5,18 @@
 #include <sstream>
 #include <ostream>
 #include "zmogus.h"
+/**
+ * @brief Studento klase, paveldinti Zmogus klase.
+ *
+ * Saugo studento namu darbu pazymius, egzamino rezultata
+ * ir galutinius balus.
+ */
 class Studentas : public Zmogus {
 private:
-    std::vector<int> pazymiai_;
-    int egzaminas_;
-    double galutinis_;
-    double galutinis_mediana_;
+    std::vector<int> pazymiai_; ///< Namu darbu pazymiai.
+    int egzaminas_; ///< Egzamino rezultatas.
+    double galutinis_; ///< Galutinis balas, apskaiciuotas pagal vidurki.
+    double galutinis_mediana_; ///< Galutinis balas, apskaiciuotas pagal mediana.
 
 public:
     Studentas();
@@ -18,12 +24,21 @@ public:
     explicit Studentas(std::istream& is);
     Studentas(const Studentas&);
     Studentas& operator=(const Studentas& kitas);
+    /// @return Namu darbu pazymiai.
     const std::vector<int>& getPazymiai() const;
-    int getEgzaminas() const;
-    double getGalutinis() const;
+    /// @return Egzamino rezultatas.
+    int getEgzaminas() const; 
+    /// @return Galutinis balas.
+    double getGalutinis() const; 
+    /// @return Galutinis balas, apskaiciuotas pagal mediana.
     double getGalutinisMediana() const;
+    /// @brief Nustato namu darbu pazymius.
+    /// @param pazymiai Studento namu darbu pazymiai.
     void setPazymiai(const std::vector<int>& pazymiai);
+    /// @brief Nustato egzamino rezultata.
+    /// @param egzaminas Studento egzamino pazymys.
     void setEgzaminas(int egzaminas);
+    /// @brief Apskaiciuoja galutinius balus pagal vidurki ir mediana.
     void skaiciuotiGalutini();
     friend std::istream& operator>>(std::istream& ivestis, Studentas& A);
     friend std::ostream& operator<<(std::ostream& isvestis, const Studentas& A);
