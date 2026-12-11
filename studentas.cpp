@@ -51,6 +51,9 @@ std::ostream& operator<<(std::ostream& isvestis, const Studentas& A) {
 }
 Studentas::~Studentas() {
     pazymiai_.clear();
+    egzaminas_ = 0;
+    galutinis_ = 0;
+    galutinis_mediana_ = 0;
 }
 Studentas::Studentas(std::istream& is) : Studentas() {
     if (!(is >> vardas_ >> pavarde_)) {
