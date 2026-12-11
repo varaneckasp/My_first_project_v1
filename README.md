@@ -1,3 +1,85 @@
+## v2.0 – Doxygen ir Unit Tests
+
+Sioje versijoje sukuriau klasiu dokumentacija su Doxygen,
+realizavau unit testus su Catch2 ir sutvarkiau repozitorija.
+Taip pat papildziau Studentas klases destruktoriu.
+
+### Doxygen
+
+Dokumentavau Studentas ir Zmogus klases, ju atributus ir metodus.
+Dokumentacija galima atidaryti per `doxygen/html/index.html`.
+
+**Studentas klase**
+
+![Studentas](images/v20_doxyfile_studentai.png)
+
+**Zmogus klase**
+
+![Zmogus](images/v20_doxyfile_zmogus.png)
+
+### Unit Tests
+
+Testus realizavau `testai.cpp` faile naudodamas Catch2 v2.13.10.
+
+| Testas | Rezultatas |
+|---|---|
+| Numatytasis konstruktorius | Sekmingas |
+| Galutinis balas pagal vidurki | Sekmingas |
+| Galutinis balas pagal mediana | Sekmingas |
+| Kopijavimo konstruktorius | Sekmingas |
+| Kopijavimo priskyrimo operatorius | Sekmingas |
+
+Visi 5 testai praejo sekmingai.
+
+![Unit tests](images/v20_unit_testai.png)
+
+### Idiegimo instrukcija
+
+Reikia tureti Git, CMake, G++ ir mingw32-make.
+Klonuoti repozitorija, pasirinkti v2.0 saka ir terminale ivesti:
+
+```powershell
+cmake -S . -B build-v20 -G "MinGW Makefiles" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+cmake --build build-v20
+```
+
+Catch2 biblioteka parsiunciama automatiskai, todel reikalingas internetas.
+
+### Programos paleidimas
+
+```powershell
+.\build-v20\studentai.exe
+```
+
+### Naudojimosi instrukcija
+
+1. Pasirinkti vector arba list konteineri.
+2. Pasirinkti duomenu ivedimo arba generavimo buda.
+3. Pasirinkti vidurki arba mediana.
+4. Skaitant is failo pasirinkti skirstymo strategija ir rusiavimo kriteriju.
+5. Perziureti gautus rezultatus.
+
+### Testu paleidimas
+
+```powershell
+.\build-v20\testai.exe
+```
+
+### Doxygen dokumentacijos generavimas
+
+Turint idiegta Doxygen, terminale ivesti:
+
+```powershell
+doxygen Doxyfile
+```
+
+### Isvados
+
+Visi testai praejo sekmingai, dokumentacija sugeneruota,
+o ankstesnis programos funkcionalumas isliko.
+Repozitorijoje pasalinti nereikalingi IDE failai.
+
+---
 # Studentų pažymių skaičiavimo programa
 
 C++ programa studentų duomenims įvesti, apdoroti, rūšiuoti ir skirstyti pagal galutinį pažymį. Versijų aprašymai pateikiami nuo naujausios iki seniausios.
